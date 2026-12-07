@@ -80,18 +80,15 @@ def elegir_accion(juego, estado, lista_accion_valor):
 
 def lanzar_dado(posibles_resultados, generador_azar):
     """Elige un resultado al azar respetando sus probabilidades. Devuelve (nuevo_estado, texto)."""
-    numero = generador_azar.random()          # número entre 0 y 1
-    acumulado = 0.0
+    numero = Fraction(generador_azar.random())     # número en [0, 1)
+    acumulado = Fraction(0)
     for probabilidad, nuevo_estado, texto in posibles_resultados:
-        acumulado += float(probabilidad)
+        acumulado += probabilidad
         if numero < acumulado:
-            break
-    return nuevo_estado, texto
+            return nuevo_estado, texto
 
 
-# ---------------------------------------------------------------
 # Jugadores para los experimentos. Cada uno es una función: estado -> acción
-# ---------------------------------------------------------------
 
 def crear_jugador_minimax(juego, minimax):
     def jugador(estado):

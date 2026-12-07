@@ -4,24 +4,16 @@ import time
 import src.juegos.cripta as cripta
 import src.juegos.guarida as guarida
 from src.ia import Minimax, elegir_accion, lanzar_dado
+from src.vista import describir_estado
 
 JUEGOS = {1: cripta, 3: guarida}   # números de las opciones del enunciado
 
 
-def pedir_opcion(mensaje, cantidad_opciones):
-    """Pide un número entre 1 y cantidad_opciones hasta que sea válido."""
+def pedir_opcion(mensaje, opciones_validas):
+    """Pide un número hasta que esté entre las opciones válidas (un range o las claves de un dict)."""
     while True:
         texto = input(mensaje)
-        if texto.isdigit() and 1 <= int(texto) <= cantidad_opciones:
-            return int(texto)
-        print("Opción no válida.")
-
-
-def pedir_opcion_de(opciones, mensaje):
-    """Pide una de las claves del diccionario (por ejemplo 1 o 3) hasta que sea válida."""
-    while True:
-        texto = input(mensaje)
-        if texto.isdigit() and int(texto) in opciones:
+        if texto.isdigit() and int(texto) in opciones_validas:
             return int(texto)
         print("Opción no válida.")
 
@@ -30,7 +22,7 @@ def turno_de_la_persona(juego, acciones):
     print(f"Turno del {juego.PERSONA}:")
     for numero, accion in enumerate(acciones, 1):
         print(f"  {numero}. {accion}")
-    opcion = pedir_opcion("Elige una acción: ", len(acciones))
+    opcion = pedir_opcion("Elige una acción: ", range(1, len(acciones) + 1))
     accion = acciones[opcion - 1]
     print(f"Elegiste: {accion}")
     return accion
@@ -55,7 +47,7 @@ def main():
     print("=== Juego de rol con minimax ===")
     for numero, juego in JUEGOS.items():
         print(f"  {numero}. {juego.NOMBRE}")
-    juego = JUEGOS[pedir_opcion_de(JUEGOS, "Escenario: ")]
+    juego = JUEGOS[pedir_opcion("Escenario: ", JUEGOS)]
 
     texto = input("Semilla de los dados (Enter = aleatoria): ").strip()
     semilla = int(texto) if texto.isdigit() else random.randint(0, 9999)
@@ -65,7 +57,7 @@ def main():
     estado = juego.estado_inicial()
     while juego.resultado_final(estado) is None:
         print("\n" + "-" * 70)
-        print(juego.describir_estado(estado))
+        print(describir_estado(juego, estado))
 
         if juego.juega_la_persona(estado):
             accion = turno_de_la_persona(juego, juego.acciones_legales(estado))
@@ -76,7 +68,7 @@ def main():
         print(f"Resultado del dado: {texto_dado}")
 
     print("\n" + "=" * 70)
-    print(juego.describir_estado(estado))
+    print(describir_estado(juego, estado))
     resultado = juego.resultado_final(estado)
     if resultado == 1:
         print(f"GANA el {juego.PNJ} (PNJ)")

@@ -159,13 +159,3 @@ def ventaja_inmediata(estado):
     cercania = DISTANCIA[(estado.sala_picaro, estado.sala_guardian)]
     return -2 * puntos_de_tesoro(estado.tesoros_recogidos) + estado.ruido - cercania
 
-
-def describir_estado(estado):
-    texto = f"Turno {min(estado.turno + 1, TURNOS_TOTALES)}/{TURNOS_TOTALES}"
-    texto += f" | {PERSONA}: sala {estado.sala_picaro}"
-    if estado.picaro_escondido:
-        texto += " (escondido)"
-    texto += f" | {PNJ}: sala {estado.sala_guardian}"
-    texto += f" | Ruido: {estado.ruido}/{RUIDO_MAXIMO}"
-    texto += f" | Tesoro: {puntos_de_tesoro(estado.tesoros_recogidos)} puntos (necesita {PUNTOS_PARA_GANAR})"
-    return texto

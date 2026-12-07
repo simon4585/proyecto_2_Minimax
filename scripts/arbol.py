@@ -10,6 +10,7 @@ import random
 import src.juegos.cripta as cripta
 import src.juegos.guarida as guarida
 from src.ia import Minimax, elegir_accion, lanzar_dado, crear_jugador_azar
+from src.vista import describir_estado
 
 JUEGOS = {1: cripta, 3: guarida}
 
@@ -25,7 +26,7 @@ def imprimir_arbol(juego, minimax, estado, sangria=""):
     for accion in juego.acciones_legales(estado):
         print(f"{sangria}  [{accion}]  AZAR -> valor {minimax.valor_de_la_accion(estado, accion)}")
         for probabilidad, nuevo, texto in juego.posibles_resultados(estado, accion):
-            print(f"{sangria}    P={probabilidad}  {texto}  ({juego.describir_estado(nuevo)})")
+            print(f"{sangria}    P={probabilidad}  {texto}  ({describir_estado(juego, estado)})")
             imprimir_arbol(juego, minimax, nuevo, sangria + "        ")
 
 
@@ -38,15 +39,15 @@ if __name__ == "__main__":
     persona = crear_jugador_azar(juego, generador)
 
     estado = juego.estado_inicial()
-    while estado.turno < 4:                      # se juegan los primeros 4 turnos
+    while estado.turno < 4 and juego.resultado_final(estado) is None:                      # se juegan los primeros 4 turnos
         if juego.juega_la_persona(estado):
             accion = persona(estado)
         else:
             accion = elegir_accion(juego, estado, minimax.valores_de_acciones(estado))
-        print(f"{juego.describir_estado(estado)}  ->  {accion}")
+        print(f"{describir_estado(juego, estado)}  ->  {accion}")
         estado, texto = lanzar_dado(juego.posibles_resultados(estado, accion), generador)
         print(f"    {texto}")
 
     print("\n=== Árbol de los dos últimos turnos ===")
-    print(juego.describir_estado(estado))
+    print(describir_estado(juego, estado))
     imprimir_arbol(juego, minimax, estado)

@@ -145,12 +145,3 @@ def ventaja_inmediata(estado):
     return estado.vida_nigromante - estado.vida_paladin
 
 
-def describir_estado(estado):
-    texto = f"Turno {min(estado.turno + 1, TURNOS_TOTALES)}/{TURNOS_TOTALES}"
-    texto += f" | {PERSONA}: {estado.vida_paladin} de vida"
-    if estado.escudo_paladin:
-        texto += " (con escudo)"
-    texto += f" | {PNJ}: {estado.vida_nigromante} de vida"
-    if estado.escudo_nigromante:
-        texto += " (con escudo)"
-    return texto
