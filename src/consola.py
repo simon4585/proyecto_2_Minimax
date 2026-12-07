@@ -1,9 +1,9 @@
 """Interfaz de consola: una persona juega contra el PNJ (que usa minimax)."""
 import random
 import time
-import cripta
-import guarida
-from ia import Minimax, elegir_accion, lanzar_dado
+import src.juegos.cripta as cripta
+import src.juegos.guarida as guarida
+from src.ia import Minimax, elegir_accion, lanzar_dado
 
 JUEGOS = {1: cripta, 3: guarida}   # números de las opciones del enunciado
 

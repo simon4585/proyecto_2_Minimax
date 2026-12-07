@@ -7,9 +7,9 @@ Al llegar al turno 5 (índice 4) imprime el árbol que queda: turno de la person
 sus dados (AZAR), turno del PNJ (MAX) y sus dados (AZAR).
 """
 import random
-import cripta
-import guarida
-from ia import Minimax, elegir_accion, lanzar_dado, crear_jugador_azar
+import src.juegos.cripta as cripta
+import src.juegos.guarida as guarida
+from src.ia import Minimax, elegir_accion, lanzar_dado, crear_jugador_azar
 
 JUEGOS = {1: cripta, 3: guarida}
 

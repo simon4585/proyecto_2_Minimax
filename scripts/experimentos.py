@@ -1,8 +1,8 @@
 """Los tres experimentos del proyecto. Ejecutar: python experimentos.py"""
 import random
-import cripta
-import guarida
-from ia import (Minimax, lanzar_dado,
+import src.juegos.cripta as cripta
+import src.juegos.guarida as guarida
+from src.ia import (Minimax, lanzar_dado,
                 crear_jugador_minimax, crear_jugador_azar, crear_jugador_voraz)
 
 SEMILLA = 42

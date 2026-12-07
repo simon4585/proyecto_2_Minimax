@@ -1,8 +1,8 @@
 """Pruebas rápidas para comprobar que el proyecto cumple. Ejecutar: python verificar.py"""
 from fractions import Fraction as F
-import cripta
-import guarida
-from ia import Minimax
+import src.juegos.cripta as cripta
+import src.juegos.guarida as guarida
+from src.ia import Minimax
 
 
 def probar_ejemplo_del_enunciado():
