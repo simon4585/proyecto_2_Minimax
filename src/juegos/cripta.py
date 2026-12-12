@@ -16,7 +16,7 @@ VIDA_INICIAL_PALADIN = 12
 VIDA_INICIAL_NIGROMANTE = 11
 TURNOS_TOTALES = 6
 
-# El estado del juego es una tupla con nombre (no se puede modificar, solo copiar con cambios)
+#El estado del juego es una tupla con nombre (no se puede modificar, solo copiar con cambios)
 Estado = namedtuple("Estado", [
     "turno",
     "vida_paladin",

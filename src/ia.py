@@ -35,14 +35,14 @@ class Minimax:
         resultado = self.juego.resultado_final(estado)
 
         if resultado is not None:
-            valor = Fraction(resultado)                # hoja: la partida terminó
+            valor = Fraction(resultado)                #hoja: la partida terminó
         else:
             valores = [self.valor_de_la_accion(estado, accion)
                        for accion in self.juego.acciones_legales(estado)]
             if self.juego.juega_la_persona(estado):
-                valor = min(valores)                   # nodo MIN
+                valor = min(valores)                   #nodo MIN
             else:
-                valor = max(valores)                   # nodo MAX
+                valor = max(valores)                   #nodo MAX
 
         if self.usar_memoria:
             self.valores_guardados[estado] = valor
@@ -80,7 +80,7 @@ def elegir_accion(juego, estado, lista_accion_valor):
 
 def lanzar_dado(posibles_resultados, generador_azar):
     """Elige un resultado al azar respetando sus probabilidades. Devuelve (nuevo_estado, texto)."""
-    numero = Fraction(generador_azar.random())     # número en [0, 1)
+    numero = Fraction(generador_azar.random())     #numero en [0, 1)
     acumulado = Fraction(0)
     for probabilidad, nuevo_estado, texto in posibles_resultados:
         acumulado += probabilidad
@@ -88,7 +88,7 @@ def lanzar_dado(posibles_resultados, generador_azar):
             return nuevo_estado, texto
 
 
-# Jugadores para los experimentos. Cada uno es una función: estado -> acción
+#Jugadores para los experimentos. Cada uno es una función: estado -> acción
 
 def crear_jugador_minimax(juego, minimax):
     def jugador(estado):
@@ -107,7 +107,7 @@ def crear_jugador_voraz(juego):
     def valor_inmediato(estado):
         resultado = juego.resultado_final(estado)
         if resultado is not None:
-            return 1000 * resultado          # ganar o perder pesa muchísimo
+            return 1000 * resultado          #ganar o perder pesa muchísimo
         return juego.ventaja_inmediata(estado)
 
     def jugador(estado):

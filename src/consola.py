@@ -6,7 +6,7 @@ import src.juegos.guarida as guarida
 from src.ia import Minimax, elegir_accion, lanzar_dado
 from src.vista import describir_estado
 
-JUEGOS = {1: cripta, 3: guarida}   # números de las opciones del enunciado
+JUEGOS = {1: cripta, 3: guarida}   #numeros de las opciones del enunciado
 
 
 def pedir_opcion(mensaje, opciones_validas):

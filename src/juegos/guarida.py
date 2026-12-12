@@ -14,12 +14,12 @@ NOMBRE = "La guarida del dragón"
 PERSONA, PNJ = "Pícaro", "Guardián"
 
 TURNOS_TOTALES = 6
-RUIDO_MAXIMO = 3             # con este ruido el dragón despierta
-PUNTOS_PARA_GANAR = 3        # puntos de tesoro que necesita el pícaro
+RUIDO_MAXIMO = 3             #con este ruido el dragón despierta
+PUNTOS_PARA_GANAR = 3        #puntos de tesoro que necesita el pícaro
 
-# Mapa: qué salas están conectadas con cada sala
+#Mapa: qué salas están conectadas con cada sala
 SALAS_VECINAS = {1: [2, 3], 2: [1, 4], 3: [1, 4], 4: [2, 3, 5], 5: [4]}
-# Puntos de tesoro que hay en cada sala
+#Puntos de tesoro que hay en cada sala
 TESORO_EN_SALA = {1: 0, 2: 2, 3: 1, 4: 1, 5: 1}
 
 Estado = namedtuple("Estado", [
@@ -50,7 +50,7 @@ def calcular_distancia(sala_a, sala_b):
     return pasos
 
 
-# Distancia entre cada par de salas, calculada una sola vez
+#Distancia entre cada par de salas, calculada una sola vez
 DISTANCIA = {(a, b): calcular_distancia(a, b) for a in SALAS_VECINAS for b in SALAS_VECINAS}
 
 
@@ -123,7 +123,7 @@ def posibles_resultados(estado, accion):
     Ramas del nodo de azar: lista de (probabilidad, nuevo_estado, texto).
     Las probabilidades son fracciones exactas (no se estiman lanzando dados).
     """
-    # ----- Turno del pícaro -----
+    #Turno del pícaro
     if juega_la_persona(estado):
         if accion == "Esconderse":
             return [(F(1), avanzar_turno(estado, picaro_escondido=True), "se esconde")]
@@ -136,17 +136,17 @@ def posibles_resultados(estado, accion):
         # Correr: sin dado, el ruido siempre sube 1
         return [(F(1), picaro_llega_a(estado, sala, 1), "corre: el ruido sube 1")]
 
-    # ----- Turno del guardián -----
+    #Turno del guardián
     if accion == "Esperar":
         return [(F(1), avanzar_turno(estado), "espera")]
 
     if accion.startswith("Patrullar"):
         return [(F(1), avanzar_turno(estado, sala_guardian=sala_destino(accion)), "patrulla")]
 
-    # Atrapar y Lanzar red usan un d6 y la probabilidad cambia si el pícaro está escondido
+    #Atrapar y Lanzar red usan un d6 y la probabilidad cambia si el pícaro está escondido
     if accion == "Atrapar":
         probabilidad_exito = F(2, 6) if estado.picaro_escondido else F(4, 6)   # 5+ o 3+
-    else:  # Lanzar red
+    else:  #Lanzar red
         probabilidad_exito = F(1, 6) if estado.picaro_escondido else F(3, 6)   # solo 6 o 4+
 
     return [(probabilidad_exito, avanzar_turno(estado, picaro_capturado=True),
